@@ -1,68 +1,33 @@
-# Trend Backtest Monitor Portfolio
+# Backtest Metrics Lite
 
-短期趋势追踪回测与信号监控系统的脱敏作品集仓库。
+Python 简化回测统计 Lite 版。
 
-> This repository is a public case-study version. It documents architecture and engineering practices without publishing private strategy logic or production trading code.
+> 这是公开展示用的阉割版示例，只展示“读取样例数据、计算基础统计、输出摘要”的工程方式。它不包含完整策略源码、私有信号规则、真实资金数据或可直接实盘使用的逻辑。
 
-## Overview
+## Lite 版包含
 
-This portfolio project demonstrates a modular Python workflow for:
+- `src/metrics_lite.py`：读取合成交易样例并计算基础统计
+- `examples/sample_backtest_summary.md`：脱敏统计结果示例
+- `docs/architecture.md`：简化流程说明
 
-- historical data loading
-- event-driven backtesting
-- multi-symbol timeline simulation
-- signal module abstraction
-- metrics calculation
-- real-time signal monitoring
-- parameter comparison
+## Lite 版不包含
 
-## Engineering Principles
+- 私有入场/出场规则
+- 完整回测引擎
+- 策略参数和调参结果
+- 交易所账号、订单、仓位
+- 生产日志和服务器部署配置
 
-- indicators should only use currently available bar data
-- simulated fills should avoid look-ahead bias
-- all symbols and all signals should be recorded
-- metrics and strategy modules should be separable
-- private strategy parameters should not be published
+## 使用方式
 
-## Tech Stack
-
-- Python
-- JSON data files
-- event-driven backtest engine design
-- EMA / ADX style technical indicators
-- CLI scripts
-- Linux and Windows automation scripts
-
-## Public Scope
-
-Included:
-
-- high-level architecture
-- portfolio platform copy
-- synthetic metrics sample
-- screenshot guide
-
-Not included:
-
-- complete signal source code
-- private entry/exit rules
-- exchange credentials
-- production logs
-- VPS deployment details
-
-## Repository Structure
-
-```text
-.
-├── README.md
-├── docs/
-│   ├── architecture.md
-│   ├── programinn-copy.md
-│   └── screenshot-guide.md
-└── examples/
-    └── sample_backtest_summary.md
+```bash
+python src/metrics_lite.py
 ```
 
-## License
+## 适用场景
 
-MIT License for documentation and synthetic examples only.
+- 展示 Python 数据统计能力
+- 展示 CSV/JSON 数据读取和摘要计算
+- 作为客户项目的基础模板
+
+如果需要完整回测、数据采集、图表、数据库、定时任务或 Web 页面，需要按实际业务另行开发。
